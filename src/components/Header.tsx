@@ -21,21 +21,12 @@ function isActivePath(pathname: string, to: string) {
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
 
   // Close the menu on route change
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
-
-  // Track scroll to collapse the utility strip
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   // Lock body scroll + close on Escape while the mobile menu is open
   useEffect(() => {
@@ -53,11 +44,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-white">
       {/* ───────── Utility strip (solid navy) ───────── */}
-      <div
-        className={`hidden overflow-hidden bg-navy-700 text-white transition-all duration-300 md:block ${
-          scrolled ? 'max-h-0' : 'max-h-12'
-        }`}
-      >
+      <div className="hidden bg-navy-700 text-white md:block">
         <div className="container-page flex items-center justify-between gap-6 py-2 text-xs font-medium">
           <div className="flex items-center gap-5">
             <NdisBadge />
