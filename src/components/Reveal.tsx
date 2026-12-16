@@ -42,7 +42,9 @@ export function Reveal({ as, delay = 0, direction = 'up', className = '', childr
 
   return (
     <Tag
-      ref={ref}
+      ref={(node: HTMLElement | null) => {
+        ref.current = node;
+      }}
       style={{ transitionDelay: inView ? `${delay}ms` : '0ms' }}
       className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
         inView ? 'translate-x-0 translate-y-0 opacity-100' : `opacity-0 ${hidden}`
