@@ -13,14 +13,14 @@ export function NotFoundPage() {
       <p className="eyebrow">404</p>
       <h1 className="mt-2 text-3xl font-bold text-navy-800 sm:text-4xl">We couldn’t find that page</h1>
       <p className="mt-4 max-w-md leading-relaxed text-slate-600">
-        The link may be out of date. Try our home page, browse our services, or call us on (08) 6244 3900.
+        The link may be out of date. Try our home page, browse our services, or call us on +61 420 340 127.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link to="/" className="btn-primary">
           <ArrowLeft className="h-4 w-4" /> Back to home
         </Link>
-        <a href="tel:+61862443900" className="btn-secondary">
-          <Phone className="h-4 w-4" /> (08) 6244 3900
+        <a href="tel:+61420340127" className="btn-secondary">
+          <Phone className="h-4 w-4" /> +61 420 340 127
         </a>
       </div>
     </section>

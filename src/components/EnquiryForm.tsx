@@ -132,16 +132,16 @@ export function EnquiryForm({
       </button>
       <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
         <span className="inline-flex items-center gap-1">
-          <Phone className="h-3.5 w-3.5 text-teal-600" /> (08) 6244 3900
+          <Phone className="h-3.5 w-3.5 text-teal-600" /> +61 420 340 127
         </span>
         <span className="inline-flex items-center gap-1">
-          <Mail className="h-3.5 w-3.5 text-teal-600" /> admin@brightwest.com.au
+          <Mail className="h-3.5 w-3.5 text-teal-600" /> info@brightwestcm.com.au
         </span>
       </p>
       <p className="text-xs text-slate-400">
         Prefer to browse? <Link to="/services" className="font-semibold text-navy-700 underline underline-offset-2">View our services</Link> ·{' '}
         <Link to="/contact" className="font-semibold text-navy-700 underline underline-offset-2">Find our office</Link> ·{' '}
-        <MapPin className="mb-0.5 inline h-3.5 w-3.5" /> West Leederville WA
+        <MapPin className="mb-0.5 inline h-3.5 w-3.5" /> Forrestfield WA 6058
       </p>
     </form>
   );

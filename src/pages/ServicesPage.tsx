@@ -1,7 +1,18 @@
 import { Link } from 'react-router-dom';
-import { Compass, HeartHandshake, Sprout, ClipboardList, Puzzle, CheckCircle2, ArrowRight, Phone, Layers } from 'lucide-react';
+import {
+  Compass,
+  HeartHandshake,
+  Sprout,
+  ClipboardList,
+  Puzzle,
+  CheckCircle2,
+  ArrowRight,
+  Phone,
+  Layers,
+} from 'lucide-react';
 import { PageHeader } from '@/components/PageHeader';
 import { EnquiryForm } from '@/components/EnquiryForm';
+import { Reveal } from '@/components/Reveal';
 import { useSeo } from '@/hooks/useSeo';
 import type { ReactNode } from 'react';
 
@@ -16,26 +27,70 @@ interface ServiceSectionProps {
   flip?: boolean;
 }
 
+const SERVICE_LINKS = [
+  { id: 'specialist-support-coordination', label: 'Specialist Support Coordination' },
+  { id: 'support-coordination', label: 'Support Coordination' },
+  { id: 'recovery-coaching', label: 'Recovery Coaching' },
+  { id: 'case-management', label: 'Case Management' },
+  { id: 'behaviour-support', label: 'Behaviour Support' },
+  { id: 'specialization', label: 'Specialization' },
+];
+
+const SPECIALIZATIONS = [
+  'Acquired Brain Injury',
+  'Spinal Cord Injuries',
+  'Intellectual Disability',
+  'Psychosocial needs',
+  'Motor Neuron Disease (MND)',
+  'Multiple Sclerosis',
+  'Other disabilities and catastrophic injuries',
+];
+
+const ENQUIRY_PROPS = {
+  subjectOptions: [
+    'Specialist Support Coordination',
+    'Support Coordination',
+    'Psychosocial Recovery Coaching',
+    'Case Management',
+    'Behaviour Support',
+    'Something else',
+  ],
+  sentMessage:
+    'Your enquiry has been received. A senior coordinator will contact you within one business day to talk through how we can help.',
+  compact: true,
+};
+
 function ServiceSection({ id, icon: Icon, title, tagline, image, imageAlt, children, flip }: ServiceSectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-32 border-t border-slate-100 py-14 first:border-t-0 sm:py-16">
-      <div className={`grid items-center gap-10 lg:grid-cols-2 ${flip ? 'lg:[&>*:first-child]:order-2' : ''}`}>
-        <div>
-          <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-navy-800 text-white">
-            <Icon className="h-6 w-6" />
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className="scroll-mt-32 border-t border-slate-100 py-14 first:border-t-0 sm:py-20"
+    >
+      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        <Reveal direction={flip ? 'right' : 'left'} className={flip ? 'lg:order-2' : ''}>
+          <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-navy-800 text-white transition-colors duration-300 hover:bg-teal-600">
+            <Icon className="h-6 w-6" aria-hidden="true" />
           </span>
           <h2 id={`${id}-heading`} className="mt-5 text-2xl font-bold tracking-tight text-navy-800 sm:text-3xl">
             {title}
           </h2>
-          <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-teal-700">{tagline}</p>
-          <div className="mt-5 space-y-4 leading-relaxed text-slate-600">{children}</div>
-        </div>
-        <img
-          src={image}
-          alt={imageAlt}
-          loading="lazy"
-          className="h-72 w-full rounded-xl object-cover sm:h-96"
-        />
+          <p className="mt-2 text-base font-semibold text-teal-700">{tagline}</p>
+          <div className="mt-5 max-w-prose space-y-4 leading-relaxed text-slate-600">{children}</div>
+        </Reveal>
+        <Reveal direction={flip ? 'left' : 'right'} delay={150} className={flip ? 'lg:order-1' : ''}>
+          <div className="overflow-hidden rounded-xl">
+            <img
+              src={image}
+              alt={imageAlt}
+              width={940}
+              height={650}
+              loading="lazy"
+              decoding="async"
+              className="h-72 w-full object-cover transition-transform duration-700 ease-out hover:scale-105 motion-reduce:transition-none sm:h-96"
+            />
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -48,28 +103,32 @@ export function ServicesPage() {
       'Specialist Support Coordination, Support Coordination, Psychosocial Recovery Coaching, Case Management and Behaviour Support — person-centred NDIS services from BrightWest Case Management.',
   });
 
-  const enquiryProps = {
-    subjectOptions: [
-      'Specialist Support Coordination',
-      'Support Coordination',
-      'Psychosocial Recovery Coaching',
-      'Case Management',
-      'Behaviour Support',
-      'Something else',
-    ],
-    sentMessage: 'Your enquiry has been received. A senior coordinator will contact you within one business day to talk through how we can help.',
-    compact: true,
-  };
-
   return (
     <>
       <PageHeader
+        darkText
         eyebrow="Our services"
         title="Support coordination and case management, done properly"
         lead="Every service below is delivered by qualified, experienced practitioners and shaped around one thing: your goals. If we are not the right fit, we will say so — and help you find who is."
         image="https://images.pexels.com/photos/8415753/pexels-photo-8415753.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
         imageAlt="A support coordinator assisting a person in a wheelchair on a city street"
       />
+
+      {/* JUMP LINKS */}
+      <nav aria-label="Jump to a service" className="border-b border-slate-200 bg-navy-50">
+        <ul className="container-page flex flex-wrap justify-center gap-2 py-6">
+          {SERVICE_LINKS.map((link) => (
+            <li key={link.id}>
+              <a
+                href={`#${link.id}`}
+                className="inline-block rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium text-navy-700 transition-colors duration-200 hover:border-teal-600 hover:bg-teal-600 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <div className="container-page">
         <ServiceSection
@@ -129,13 +188,20 @@ export function ServicesPage() {
             decisions to achieve their goals and aspirations.
           </p>
           <p>Our comprehensive support includes:</p>
-          <ul className="ml-5 list-disc space-y-2">
-            <li>Developing and implementing recovery-focused plans.</li>
-            <li>Strengthening daily living and self-management skills.</li>
-            <li>Building social connections and community participation.</li>
-            <li>Coordinating supports across health and mental health services.</li>
-            <li>Providing guidance during periods of change or crisis.</li>
-            <li>Promoting long-term independence and wellbeing.</li>
+          <ul className="space-y-2">
+            {[
+              'Developing and implementing recovery-focused plans.',
+              'Strengthening daily living and self-management skills.',
+              'Building social connections and community participation.',
+              'Coordinating supports across health and mental health services.',
+              'Providing guidance during periods of change or crisis.',
+              'Promoting long-term independence and wellbeing.',
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2 text-slate-700">
+                <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-teal-600" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
           </ul>
         </ServiceSection>
 
@@ -182,45 +248,46 @@ export function ServicesPage() {
           </p>
         </ServiceSection>
 
-        <section id="specialization" aria-labelledby="specialization-heading" className="scroll-mt-32 border-t border-slate-100 py-14 sm:py-16">
-          <div className="grid items-start gap-10 lg:grid-cols-[240px_1fr]">
-            <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-navy-800 text-white">
-              <Layers className="h-6 w-6" />
+        {/* SPECIALIZATION */}
+        <section
+          id="specialization"
+          aria-labelledby="specialization-heading"
+          className="scroll-mt-32 border-t border-slate-100 py-14 sm:py-20"
+        >
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-lg bg-navy-800 text-white">
+              <Layers className="h-6 w-6" aria-hidden="true" />
             </span>
-            <div>
-              <h2 id="specialization-heading" className="text-2xl font-bold tracking-tight text-navy-800 sm:text-3xl">
-                Specialization
-              </h2>
-              <p className="mt-5 leading-relaxed text-slate-600">
-                We focus on assisting individuals with a range of disabilities and complex conditions, including:
-              </p>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {[
-                  'Acquired Brain Injury',
-                  'Spinal Cord Injuries',
-                  'Intellectual Disability',
-                  'Psychosocial needs',
-                  'Motor Neuron Disease (MND)',
-                  'Multiple Sclerosis',
-                  'Other disabilities and catastrophic injuries',
-                ].map((specialization) => (
-                  <li key={specialization} className="flex items-start gap-2 text-slate-700">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
-                    {specialization}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+            <h2 id="specialization-heading" className="mt-5 text-2xl font-bold tracking-tight text-navy-800 sm:text-3xl">
+              Specialization
+            </h2>
+            <p className="mt-4 leading-relaxed text-slate-600">
+              We focus on assisting individuals with a range of disabilities and complex conditions, including:
+            </p>
+          </Reveal>
+          <ul className="mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-2">
+            {SPECIALIZATIONS.map((item, i) => (
+              <Reveal as="li" key={item} delay={(i % 2) * 100} className="h-full">
+                <div className="card group flex h-full items-center gap-3 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-600 transition-colors duration-300 group-hover:bg-teal-600 group-hover:text-white">
+                    <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="font-medium text-slate-800">{item}</span>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
         </section>
       </div>
 
-      <section className="bg-navy-50 py-16 sm:py-20">
+      {/* ENQUIRY */}
+      <section aria-labelledby="enquiry-heading" className="bg-navy-50 py-16 sm:py-24">
         <div className="container-page grid items-start gap-12 lg:grid-cols-2">
-          <div>
+          <Reveal direction="left">
             <p className="eyebrow">Talk to us</p>
-
-            <h2 className="section-title mt-2">Not sure which service fits?</h2>
+            <h2 id="enquiry-heading" className="section-title mt-2">
+              Not sure which service fits?
+            </h2>
             <p className="mt-4 leading-relaxed text-slate-600">
               Send us a message and one of our senior coordinators will call you back — free and without obligation.
               Most enquiries are answered within one business day.
@@ -230,39 +297,28 @@ export function ServicesPage() {
                 'No cost for an initial conversation',
                 'We can attend plan meetings with you',
                 'Services available across metro and regional WA',
-                'After-hours and urgent enquiries: (08) 6244 3900',
+                'After-hours and urgent enquiries: +61 420 340 127',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" aria-hidden="true" />
                   {item}
                 </li>
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="tel:+61862443900" className="btn-secondary">
-                <Phone className="h-4 w-4" /> (08) 6244 3900
+              <a href="tel:+61420340127" className="btn-secondary transition-transform duration-200 hover:-translate-y-0.5">
+                <Phone className="h-4 w-4" aria-hidden="true" /> +61 420 340 127
               </a>
-              <Link to="/resources" className="btn-secondary">
-                Browse resources <ArrowRight className="h-4 w-4" />
+              <Link to="/resources" className="btn-secondary transition-transform duration-200 hover:-translate-y-0.5">
+                Browse resources <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-          </div>
-          <div className="card p-6 sm:p-8">
-            <h2 className="text-xl font-bold text-navy-800">Make a service enquiry</h2>
+          </Reveal>
+          <Reveal direction="right" delay={150} className="card p-6 sm:p-8">
+            <h3 className="text-xl font-bold text-navy-800">Make a service enquiry</h3>
             <p className="mt-1 mb-6 text-sm text-slate-600">Fields marked * are required.</p>
-            <EnquiryForm
-              subjectOptions={[
-                'Specialist Support Coordination',
-                'Support Coordination',
-                'Psychosocial Recovery Coaching',
-                'Case Management',
-                'Behaviour Support',
-                'Something else',
-              ]}
-              sentMessage="Your enquiry has been received. A senior coordinator will contact you within one business day to talk through how we can help."
-              compact
-            />
-          </div>
+            <EnquiryForm {...ENQUIRY_PROPS} />
+          </Reveal>
         </div>
       </section>
     </>

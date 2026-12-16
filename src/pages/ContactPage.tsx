@@ -13,24 +13,23 @@ const DETAILS: { icon: typeof Phone; title: string; lines: ContactLine[] }[] = [
     icon: Phone,
     title: 'Phone',
     lines: [
-      { label: '(08) 6244 3900', href: 'tel:+61862443900' },
-      { label: '1300 794 220 (free call, regional WA)', href: 'tel:1300794220' },
+      { label: '+61 420 340 127', href: 'tel:+61420340127' },
     ],
   },
   {
     icon: Mail,
     title: 'Email',
     lines: [
-      { label: 'admin@brightwest.com.au', href: 'mailto:admin@brightwest.com.au' },
-      { label: 'referrals@brightwest.com.au', href: 'mailto:referrals@brightwest.com.au' },
+      { label: 'info@brightwestcm.com.au', href: 'mailto:info@brightwestcm.com.au' },
+      { label: 'support@brightwestcm.com.au', href: 'mailto:support@brightwestcm.com.au' },
     ],
   },
   {
     icon: MapPin,
     title: 'Office',
     lines: [
-      { label: 'Level 2, 229 Commonwealth Avenue' },
-      { label: 'West Leederville WA 6007' },
+      { label: '27A Bauhinia Road' },
+      { label: 'Forrestfield WA 6058' },
     ],
   },
   {
@@ -47,7 +46,7 @@ export function ContactPage() {
   useSeo({
     title: 'Contact Us',
     description:
-      'Contact BrightWest Case Management in West Leederville WA. Phone, email, enquiry form and location map for NDIS support coordination enquiries.',
+      'Contact BrightWest Case Management in Forrestfield WA. Phone, email, enquiry form and location map for NDIS support coordination enquiries.',
   });
 
   return (
@@ -97,8 +96,8 @@ export function ContactPage() {
 
           <div className="mt-8 overflow-hidden rounded-xl border border-slate-200">
             <iframe
-              title="Map showing the BrightWest Case Management office in West Leederville, Western Australia"
-              src="https://www.google.com/maps?q=West+Leederville+WA+6007&output=embed"
+              title="Map showing the BrightWest Case Management office in Forrestfield, Western Australia"
+              src="https://www.google.com/maps?q=27A+Bauhinia+Road,+Forrestfield+WA+6058&output=embed"
               width="100%"
               height="320"
               loading="lazy"
@@ -107,9 +106,9 @@ export function ContactPage() {
               className="block w-full border-0"
             />
             <div className="flex items-center justify-between gap-4 bg-white px-4 py-3 text-sm">
-              <p className="text-slate-600">Level 2, 229 Commonwealth Avenue, West Leederville WA 6007</p>
+              <p className="text-slate-600">27A Bauhinia Road, Forrestfield WA 6058</p>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=West+Leederville+WA+6007"
+                href="https://www.google.com/maps/search/?api=1&query=27A+Bauhinia+Road,+Forrestfield+WA+6058"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="shrink-0 font-bold text-navy-700 underline-offset-4 hover:underline"
@@ -134,7 +133,7 @@ export function ContactPage() {
               'Behaviour Support',
               'Feedback or complaint',
             ]}
-            sentMessage="Your message has been received. A member of our Perth team will reply within one business day. If your matter is urgent, please call (08) 6244 3900."
+            sentMessage="Your message has been received. A member of our Perth team will reply within one business day. If your matter is urgent, please call +61 420 340 127."
           />
         </div>
       </section>

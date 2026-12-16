@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -13,6 +13,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import { useSeo } from '@/hooks/useSeo';
+import { Reveal } from '@/components/Reveal';
 
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
@@ -88,7 +89,7 @@ const FAQS = [
   },
   {
     q: 'How do I get started?',
-    a: 'Book a free, no-obligation conversation through our contact page or call (08) 6244 3900. We listen first, then map out how we can help.',
+    a: 'Book a free, no-obligation conversation through our contact page or call +61 420 340 127. We listen first, then map out how we can help.',
   },
 ];
 
@@ -101,8 +102,8 @@ function prefersReducedMotion() {
 }
 
 /** Returns [ref, inView]. Fires once, and is immediately true for reduced-motion users. */
-function useInView(threshold = 0.15) {
-  const ref = useRef(null);
+function useInView<T extends HTMLElement = HTMLElement>(threshold = 0.15): [MutableRefObject<T | null>, boolean] {
+  const ref = useRef<T | null>(null);
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
@@ -128,29 +129,9 @@ function useInView(threshold = 0.15) {
   return [ref, inView];
 }
 
-/** Fades and lifts its children into place the first time they scroll into view. */
-function Reveal({ as: Tag = 'div', delay = 0, direction = 'up', className = '', children, ...rest }) {
-  const [ref, inView] = useInView();
-  const hidden =
-    direction === 'left' ? '-translate-x-6' : direction === 'right' ? 'translate-x-6' : direction === 'none' ? '' : 'translate-y-6';
-
-  return (
-    <Tag
-      ref={ref}
-      style={{ transitionDelay: inView ? `${delay}ms` : '0ms' }}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
-        inView ? 'translate-x-0 translate-y-0 opacity-100' : `opacity-0 ${hidden}`
-      } ${className}`}
-      {...rest}
-    >
-      {children}
-    </Tag>
-  );
-}
-
 /** Counts up to `value` when scrolled into view. */
-function CountUp({ value, suffix = '' }) {
-  const [ref, inView] = useInView(0.4);
+function CountUp({ value, suffix = '' }: { value: number; suffix?: string }) {
+  const [ref, inView] = useInView<HTMLSpanElement>(0.4);
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {
@@ -159,10 +140,10 @@ function CountUp({ value, suffix = '' }) {
       setDisplay(value);
       return undefined;
     }
-    let frame;
+    let frame: number;
     const start = performance.now();
     const duration = 1400;
-    const tick = (now) => {
+    const tick = (now: number) => {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       setDisplay(Math.round(value * eased));
@@ -180,7 +161,19 @@ function CountUp({ value, suffix = '' }) {
   );
 }
 
-function FaqItem({ q, a, open, onToggle, id }) {
+function FaqItem({
+  q,
+  a,
+  open,
+  onToggle,
+  id,
+}: {
+  q: string;
+  a: string;
+  open: boolean;
+  onToggle: () => void;
+  id: string;
+}) {
   return (
     <div className="border-b border-slate-200 last:border-b-0">
       <h3>
@@ -236,7 +229,7 @@ export function HomePage() {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  const heroItem = (delay) => ({
+  const heroItem = (delay: number) => ({
     style: { transitionDelay: `${delay}ms` },
     className: `transition-all duration-700 ease-out motion-reduce:transition-none ${
       heroReady ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
@@ -252,7 +245,7 @@ export function HomePage() {
           alt="A support coordinator helping a man in a wheelchair outdoors"
           width={940}
           height={650}
-          fetchpriority="high"
+          fetchPriority="high"
           decoding="async"
           className={`absolute inset-0 -z-20 h-full w-full object-cover object-center transition-transform duration-[2500ms] ease-out motion-reduce:transition-none ${
             heroReady ? 'scale-100' : 'scale-110'
@@ -294,10 +287,10 @@ export function HomePage() {
               <Phone className="h-4 w-4 text-teal-400" aria-hidden="true" />
               Talk to a coordinator:{' '}
               <a
-                href="tel:+61862443900"
+                href="tel:+61420340127"
                 className="font-semibold text-white underline underline-offset-4 transition-colors duration-200 hover:text-teal-400"
               >
-                (08) 6244 3900
+                +61 420 340 127
               </a>
             </p>
           </div>
@@ -499,8 +492,8 @@ export function HomePage() {
             <Link to="/contact" className="btn-primary transition-transform duration-200 hover:-translate-y-0.5">
               Contact us today <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <a href="tel:+61862443900" className="btn-secondary transition-transform duration-200 hover:-translate-y-0.5">
-              <Phone className="h-4 w-4" aria-hidden="true" /> (08) 6244 3900
+            <a href="tel:+61420340127" className="btn-secondary transition-transform duration-200 hover:-translate-y-0.5">
+              <Phone className="h-4 w-4" aria-hidden="true" /> +61 420 340 127
             </a>
           </div>
         </Reveal>

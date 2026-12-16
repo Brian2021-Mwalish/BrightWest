@@ -116,6 +116,7 @@ export function CareersPage() {
         lead="We are always looking for skilled, values-driven practitioners. Alongside current openings, we welcome expressions of interest at any time."
         image="https://images.pexels.com/photos/18429308/pexels-photo-18429308.jpeg?auto=compress&cs=tinysrgb&h=650&w=940"
         imageAlt="A team of support staff talking together around a table"
+        darkText
       />
 
       <section aria-labelledby="positions-heading" className="container-page py-14 sm:py-16">
@@ -202,7 +203,7 @@ export function CareersPage() {
                 'Attach your résumé and a brief cover letter',
                 'Tell us which role you’re applying for',
                 'We value lived experience — tell us your story',
-                'Questions first? Call (08) 6244 3900 for a confidential chat',
+                'Questions first? Call +61 420 340 127 for a confidential chat',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />

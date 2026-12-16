@@ -25,6 +25,12 @@ export function PageHeader({ eyebrow, title, lead, breadcrumbLabel, image, image
           className="absolute inset-0 z-0 h-full w-full object-cover"
         />
       )}
+      {image && darkText && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-y-0 left-0 z-0 w-full bg-gradient-to-r from-white/95 via-white/85 to-transparent sm:w-4/5 lg:w-3/4"
+        />
+      )}
       <div className="container-page relative z-10 py-14 sm:py-20">
         <nav aria-label="Breadcrumb" className={`mb-4 text-xs ${darkText ? 'text-slate-700' : 'text-slate-300'}`}>
           <ol className="flex items-center gap-1">

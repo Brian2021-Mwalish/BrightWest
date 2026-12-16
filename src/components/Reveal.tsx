@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ElementType, type ReactNode } from 'react';
 
 interface RevealProps {
-  as?: 'div' | 'article' | 'li';
+  as?: 'div' | 'section' | 'article' | 'li';
   delay?: number;
   direction?: 'up' | 'left' | 'right' | 'none';
   className?: string;

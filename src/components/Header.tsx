@@ -12,8 +12,8 @@ const NAV_ITEMS = [
   { label: 'Contact', to: '/contact' },
 ];
 
-const PHONE_DISPLAY = '(08) 6244 3900';
-const PHONE_HREF = 'tel:+61862443900';
+const PHONE_DISPLAY = '+61 420 340 127';
+const PHONE_HREF = 'tel:+61420340127';
 
 function isActivePath(pathname: string, to: string) {
   return to === '/' ? pathname === '/' : pathname.startsWith(to);
@@ -55,11 +55,11 @@ export function Header() {
           </div>
           <div className="flex items-center gap-6">
             <a
-              href="mailto:info@brightwest.com.au"
+              href="mailto:info@brightwestcm.com.au"
               className="inline-flex items-center gap-1.5 text-slate-200 transition-colors hover:text-white"
             >
               <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-              info@brightwest.com.au
+              info@brightwestcm.com.au
             </a>
             <a
               href={PHONE_HREF}
